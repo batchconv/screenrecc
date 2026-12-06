@@ -7,6 +7,7 @@
      This is what guarantees recordings are never uploaded. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark light">
 <title>{{title}}</title>
 <meta name="description" content="{{description}}">
 <link rel="canonical" href="{{canonical}}">
@@ -21,7 +22,8 @@
 <meta property="og:image:alt" content="focrec: free screen recorder, no watermark, no time limit, nothing uploaded">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{site}}/og.png">
-<meta name="theme-color" content="#0b0b0e">
+<meta name="theme-color" content="#0b0b0e" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f6f6f8" media="(prefers-color-scheme: light)">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/vendor/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
@@ -40,7 +42,9 @@
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20h14"/></symbol>
   <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 17M8 15.5 20 7"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 12h1.5M6.5 8v8M10 5v14M13.5 9v6M17 6.5v11M20.5 12H21"/></symbol>
   <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></symbol>
   <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
 </svg>
@@ -77,18 +81,38 @@
     <p class="notice" id="notice" hidden></p>
 
     <div class="stage-row">
-      <div class="stage" id="stage">
-        <span class="vf tl" aria-hidden="true"></span><span class="vf tr" aria-hidden="true"></span><span class="vf bl" aria-hidden="true"></span><span class="vf br" aria-hidden="true"></span>
-        <video id="live" muted playsinline autoplay hidden></video>
-        <div class="stage-empty" id="stage-empty">
-          <div class="se-icon" aria-hidden="true">
-            <svg class="se-screen"><use href="#i-screen"/></svg><svg class="se-screencam"><use href="#i-screencam"/></svg><svg class="se-cam"><use href="#i-cam"/></svg><svg class="se-voice"><use href="#i-mic"/></svg>
+      <div class="stage" id="stage" data-pos="br">
+        <!-- Animated illustration of each mode, shown until there is a real picture -->
+        <div class="demo" aria-hidden="true">
+          <div class="d-win">
+            <div class="d-bar"><i></i><i></i><i></i><span class="d-url"></span></div>
+            <div class="d-body">
+              <div class="d-side"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+              <div class="d-main">
+                <span class="d-h"></span><span class="d-l w80"></span><span class="d-l w55"></span>
+                <div class="d-chart"><i style="--h:38%"></i><i style="--h:62%"></i><i style="--h:48%"></i><i style="--h:80%"></i><i style="--h:56%"></i><i style="--h:92%"></i><i style="--h:70%"></i></div>
+                <span class="d-l w70"></span>
+              </div>
+            </div>
           </div>
+          <svg class="d-cursor" viewBox="0 0 24 24"><path d="M5 2.5v16.2l4.3-4.1 2.9 6.6 2.7-1.2-2.9-6.5 6-.4z"/></svg>
+          <span class="d-click"></span>
+          <div class="d-bubble"><svg class="d-face" viewBox="0 0 100 100"><circle cx="50" cy="40" r="17"/><path d="M17 100c3-21 17-31 33-31s30 10 33 31z"/></svg></div>
+          <div class="d-cam"><svg class="d-face" viewBox="0 0 100 100"><circle cx="50" cy="40" r="17"/><path d="M17 100c3-21 17-31 33-31s30 10 33 31z"/></svg><span class="d-focus"></span></div>
+          <div class="d-voice"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <span class="vf c-tl" aria-hidden="true"></span><span class="vf c-tr" aria-hidden="true"></span><span class="vf c-bl" aria-hidden="true"></span><span class="vf c-br" aria-hidden="true"></span>
+        <video id="live" muted playsinline autoplay hidden></video>
+        <canvas class="wave" id="wave" hidden></canvas>
+        <div class="stage-empty" id="stage-empty">
           <p class="se-title" id="se-title">Your screen appears here</p>
           <p class="se-sub" id="se-sub">Press record and choose the whole screen, a window or a browser tab.</p>
         </div>
         <div class="meter" id="meter" hidden><i></i></div>
-        <div class="countdown" id="countdown" hidden></div>
+        <div class="countdown" id="countdown" hidden>
+          <div class="cd"><svg viewBox="0 0 120 120"><circle class="cd-track" cx="60" cy="60" r="52"/><circle class="cd-prog" id="cd-prog" cx="60" cy="60" r="52"/></svg><span id="cd-num">3</span></div>
+          <p class="cd-hint">Press <kbd>Esc</kbd> to cancel</p>
+        </div>
         <div class="rec-badge" id="rec-badge" hidden><span class="rb-dot"></span><span class="rb-label">REC</span><span id="rec-time">0:00</span></div>
       </div>
 
@@ -123,14 +147,15 @@
             <div><label class="lbl" for="o-q">Quality</label>
               <select id="o-q"><option value="high" selected>High</option><option value="medium">Standard (smaller files)</option></select></div>
             <label class="src-row plain"><span class="src-text">3-second countdown</span><input type="checkbox" class="tog" id="o-count" checked></label>
+            <label class="src-row plain"><span class="src-text">Countdown sound</span><input type="checkbox" class="tog" id="o-beep" checked></label>
           </div>
         </details>
 
         <div class="actions">
-          <button type="button" class="rec" id="btn-rec"><span class="rec-dot" aria-hidden="true"></span><span id="rec-label">Start recording</span></button>
+          <button type="button" class="rec" id="btn-rec"><span class="rec-dot" aria-hidden="true"></span><span id="rec-label">Start recording</span><kbd aria-hidden="true">R</kbd></button>
           <div class="live-actions" id="live-actions" hidden>
-            <button type="button" class="pause" id="btn-pause">Pause</button>
-            <button type="button" class="stop" id="btn-stop"><span class="sq" aria-hidden="true"></span>Stop</button>
+            <button type="button" class="pause" id="btn-pause"><span id="pause-label">Pause</span><kbd aria-hidden="true">Space</kbd></button>
+            <button type="button" class="stop" id="btn-stop"><span class="sq" aria-hidden="true"></span><span id="stop-label">Stop</span><kbd aria-hidden="true">S</kbd></button>
           </div>
         </div>
       </div>
@@ -139,16 +164,27 @@
     <section class="result" id="result" hidden aria-label="Your recording">
       <div class="r-head"><h2><span class="ok-dot" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Recording ready</h2><span class="r-meta" id="r-meta"></span></div>
       <div class="r-media" id="r-media"></div>
+      <div class="tl-wrap">
+        <div class="tl" id="tl">
+          <div class="tl-strip" id="tl-strip"></div>
+          <div class="tl-shade" id="tl-shade-a"></div><div class="tl-shade" id="tl-shade-b"></div>
+          <div class="tl-sel" id="tl-sel"></div>
+          <span class="tl-h a" id="tl-ha" role="slider" tabindex="0" aria-label="Trim start"></span>
+          <span class="tl-h b" id="tl-hb" role="slider" tabindex="0" aria-label="Trim end"></span>
+          <div class="tl-play" id="tl-play"></div>
+          <div class="tl-loading" id="tl-loading">Building preview…</div>
+        </div>
+        <div class="tl-meta"><span class="tl-hint"><svg><use href="#i-cut"/></svg>Drag the handles to trim</span><span class="tl-len" id="tl-len"></span></div>
+      </div>
       <div class="r-bottom">
         <div class="r-trim">
-          <span class="r-trim-label"><svg><use href="#i-cut"/></svg>Trim</span>
-          <div class="t-field"><label class="lbl" for="t-start">From</label><div class="t-row"><input type="text" id="t-start" placeholder="0:00" autocomplete="off"><button type="button" class="ghost" id="t-start-now" title="Use the player's current position">Set</button></div></div>
-          <div class="t-field"><label class="lbl" for="t-end">Until</label><div class="t-row"><input type="text" id="t-end" placeholder="end" autocomplete="off"><button type="button" class="ghost" id="t-end-now" title="Use the player's current position">Set</button></div></div>
+          <div class="t-field"><label class="lbl" for="t-start">Keep from</label><input type="text" id="t-start" placeholder="0:00" autocomplete="off" inputmode="decimal"></div>
+          <div class="t-field"><label class="lbl" for="t-end">Keep until</label><input type="text" id="t-end" placeholder="end" autocomplete="off" inputmode="decimal"></div>
         </div>
         <div class="r-actions">
           <button type="button" class="ghost danger" id="btn-delete">Delete</button>
           <button type="button" id="btn-again">Record again</button>
-          <button type="button" class="primary" id="btn-save"><svg><use href="#i-down"/></svg>Download</button>
+          <button type="button" class="primary" id="btn-save"><svg><use href="#i-down"/></svg><span id="save-label">Download</span></button>
         </div>
       </div>
       <p class="r-status" id="r-status" aria-live="polite"></p>
@@ -156,7 +192,7 @@
 
     <section class="library" id="library" hidden aria-label="Recordings saved in this browser">
       <div class="lib-head"><h2><svg><use href="#i-disk"/></svg>Saved in this browser</h2><span class="lib-note" id="lib-note"></span></div>
-      <ol id="lib-list"></ol>
+      <ol class="lib-grid" id="lib-list"></ol>
     </section>
   </section>
 
@@ -177,6 +213,7 @@
     <span>No accounts · no tracking · no uploads · <a href="/licenses/">Licences</a></span>
   </div>
 </footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
 <script src="/app.js"></script>
 </body>
 </html>
