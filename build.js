@@ -35,18 +35,18 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:url" content="${canonical}">
 <meta property="og:image" content="${SITE}/og.png">
 <meta name="twitter:card" content="summary_large_image">`}
-<meta name="theme-color" content="#111114">
+<meta name="theme-color" content="#0b0b0e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><a class="brand" href="/" aria-label="focrec home"><span class="dot" aria-hidden="true"></span>focrec</a><nav><a href="/#tools">All recorders</a></nav></header>
-  <div class="content" style="margin-top:20px">
+<header class="top"><div class="wrap top-in"><a class="brand" href="/" aria-label="focrec home"><span class="logo" aria-hidden="true"><i></i></span>focrec</a><nav><a href="/#tools">Recorders</a></nav></div></header>
+<main class="wrap">
+  <div class="content" style="margin-top:56px">
 ${body}
   </div>
-  <footer><span>focrec · free screen, camera and voice recorder that runs in your browser</span><span><a href="/licenses/">Licences</a></span></footer>
-</div>
+</main>
+<footer><div class="wrap foot-in"><span>focrec · free screen, camera and voice recorder that runs in your browser</span><span><a href="/licenses/">Licences</a></span></div></footer>
 </body>
 </html>
 `;
@@ -67,7 +67,7 @@ module.exports = function build() {
   for (const p of pages) {
     const tools = '<h2 id="tools">All recorders</h2>\n<ul class="tools">\n' + pages.map((q) =>
       `  <li><a href="/${q.slug ? q.slug + '/' : ''}"${q === p ? ' aria-current="page"' : ''}><b>${esc(q.short)}</b><span>${esc(q.blurb)}</span></a></li>`).join('\n') + '\n</ul>';
-    const faqHtml = p.faq && p.faq.length ? '\n<h2>Questions</h2>\n' + p.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('\n') : '';
+    const faqHtml = p.faq && p.faq.length ? '\n<h2 id="faq">Questions</h2>\n' + p.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('\n') : '';
     const jsonld = [
       { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'focrec', url: url(p), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: p.description },
       ...(p.faq && p.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) }] : []),

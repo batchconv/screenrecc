@@ -21,118 +21,162 @@
 <meta property="og:image:alt" content="focrec: free screen recorder, no watermark, no time limit, nothing uploaded">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="{{site}}/og.png">
-<meta name="theme-color" content="#111114">
+<meta name="theme-color" content="#0b0b0e">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/vendor/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/styles.css">
 <script type="application/ld+json">{{jsonld}}</script>
 </head>
 <body data-mode="{{mode}}" data-preset='{{preset}}'>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="/" aria-label="focrec home"><span class="dot" aria-hidden="true"></span>focrec</a>
-    <span class="seal">Free · no watermark · no time limit · 0 uploads</span>
-    <nav><a href="/#tools">All recorders</a></nav>
-  </header>
-
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-screencam" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><circle cx="16" cy="12" r="2.6"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10.5 5-3v9l-5-3z"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5v14l-4.5-4.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-infinity" viewBox="0 0 24 24"><path d="M7.5 15.5c-2 0-3.5-1.6-3.5-3.5s1.5-3.5 3.5-3.5c3.5 0 5.5 7 9 7 2 0 3.5-1.6 3.5-3.5s-1.5-3.5-3.5-3.5c-3.5 0-5.5 7-9 7"/></symbol>
+  <symbol id="i-nomark" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 4 16 16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M6.5 11 12 16.5 17.5 11M5 20h14"/></symbol>
+  <symbol id="i-cut" viewBox="0 0 24 24"><circle cx="6" cy="7" r="2.5"/><circle cx="6" cy="17" r="2.5"/><path d="M8 8.5 20 17M8 15.5 20 7"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></symbol>
+  <symbol id="i-disk" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+</svg>
+<div class="glow" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="focrec home"><span class="logo" aria-hidden="true"><i></i></span>focrec</a>
+    <nav><a href="/#tools">Recorders</a><a href="/#privacy">Privacy</a><a href="/#faq">FAQ</a></nav>
+  </div>
+</header>
+<main class="wrap">
   <section class="hero">
+    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span>Runs in your browser · nothing to install</p>
     <h1>{{h1}}</h1>
     <p class="lede">{{lede}}</p>
+    <ul class="trust">
+      <li><svg><use href="#i-check"/></svg>No watermark</li>
+      <li><svg><use href="#i-check"/></svg>No time limit</li>
+      <li><svg><use href="#i-check"/></svg>No sign-up</li>
+      <li><svg><use href="#i-check"/></svg>0 uploads</li>
+    </ul>
   </section>
 
   <section class="studio" id="studio" aria-label="Recorder">
-    <div class="modes" role="tablist" aria-label="What to record">
-      <button type="button" role="tab" data-mode="screen"><span class="m-ico" aria-hidden="true">▭</span>Screen</button>
-      <button type="button" role="tab" data-mode="screencam"><span class="m-ico" aria-hidden="true">◱</span>Screen + camera</button>
-      <button type="button" role="tab" data-mode="cam"><span class="m-ico" aria-hidden="true">◉</span>Camera</button>
-      <button type="button" role="tab" data-mode="voice"><span class="m-ico" aria-hidden="true">♪</span>Voice</button>
+    <div class="studio-bar">
+      <div class="modes" role="tablist" aria-label="What to record">
+        <button type="button" role="tab" data-mode="screen"><svg><use href="#i-screen"/></svg>Screen</button>
+        <button type="button" role="tab" data-mode="screencam"><svg><use href="#i-screencam"/></svg>Screen + camera</button>
+        <button type="button" role="tab" data-mode="cam"><svg><use href="#i-cam"/></svg>Camera</button>
+        <button type="button" role="tab" data-mode="voice"><svg><use href="#i-mic"/></svg>Voice</button>
+      </div>
+      <span class="studio-status" id="fine">Saved on this device only</span>
     </div>
     <p class="notice" id="notice" hidden></p>
 
     <div class="stage-row">
       <div class="stage" id="stage">
+        <span class="vf tl" aria-hidden="true"></span><span class="vf tr" aria-hidden="true"></span><span class="vf bl" aria-hidden="true"></span><span class="vf br" aria-hidden="true"></span>
         <video id="live" muted playsinline autoplay hidden></video>
         <div class="stage-empty" id="stage-empty">
+          <div class="se-icon" aria-hidden="true">
+            <svg class="se-screen"><use href="#i-screen"/></svg><svg class="se-screencam"><use href="#i-screencam"/></svg><svg class="se-cam"><use href="#i-cam"/></svg><svg class="se-voice"><use href="#i-mic"/></svg>
+          </div>
           <p class="se-title" id="se-title">Your screen appears here</p>
           <p class="se-sub" id="se-sub">Press record and choose the whole screen, a window or a browser tab.</p>
         </div>
         <div class="meter" id="meter" hidden><i></i></div>
         <div class="countdown" id="countdown" hidden></div>
-        <div class="rec-badge" id="rec-badge" hidden><span class="rb-dot"></span><span id="rec-time">0:00</span></div>
+        <div class="rec-badge" id="rec-badge" hidden><span class="rb-dot"></span><span class="rb-label">REC</span><span id="rec-time">0:00</span></div>
       </div>
 
       <div class="controls" id="controls">
-        <div class="ctl" id="row-system">
-          <label class="switch"><input type="checkbox" id="o-system" checked><span>Computer sound<small>The sound from your screen, window or tab.</small></span></label>
+        <p class="group-label">Sources</p>
+        <div class="ctl src" id="row-system">
+          <label class="src-row"><span class="src-ico"><svg><use href="#i-sound"/></svg></span><span class="src-text">Computer sound<small>From the screen, window or tab</small></span><input type="checkbox" class="tog" id="o-system" checked></label>
         </div>
-        <div class="ctl" id="row-mic">
-          <label class="switch"><input type="checkbox" id="o-mic" checked><span>Microphone<small>Talk while you record.</small></span></label>
+        <div class="ctl src" id="row-mic">
+          <label class="src-row"><span class="src-ico"><svg><use href="#i-mic"/></svg></span><span class="src-text">Microphone<small>Talk while you record</small></span><input type="checkbox" class="tog" id="o-mic" checked></label>
           <select id="o-mic-dev" aria-label="Microphone"><option value="">Default microphone</option></select>
         </div>
-        <div class="ctl" id="row-cam">
-          <span class="lbl">Camera</span>
+        <div class="ctl src" id="row-cam">
+          <div class="src-row"><span class="src-ico"><svg><use href="#i-cam"/></svg></span><span class="src-text">Camera<small>Pick which one to use</small></span></div>
           <select id="o-cam-dev" aria-label="Camera"><option value="">Default camera</option></select>
         </div>
         <div class="ctl grid2" id="row-bubble">
-          <div><label class="lbl" for="o-pos">Bubble position</label>
+          <div><label class="lbl" for="o-pos">Bubble corner</label>
             <select id="o-pos"><option value="br" selected>Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option></select></div>
           <div><label class="lbl" for="o-size">Bubble size</label>
             <select id="o-size"><option value="0.2">Small</option><option value="0.27" selected>Medium</option><option value="0.36">Large</option></select></div>
         </div>
         <details class="more" id="more">
-          <summary>More settings <span class="more-sum" id="sum-more"></span></summary>
-          <div class="grid2">
-            <div class="ctl v-only"><label class="lbl" for="o-res">Size</label>
-              <select id="o-res"><option value="0">Original</option><option value="1080" selected>Up to 1080p</option><option value="720">Up to 720p</option></select></div>
-            <div class="ctl v-only"><label class="lbl" for="o-fps">Frame rate</label>
-              <select id="o-fps"><option value="30" selected>30 fps</option><option value="60">60 fps (smooth)</option></select></div>
+          <summary><svg><use href="#i-sliders"/></svg><span>Output</span><span class="more-sum" id="sum-more"></span></summary>
+          <div class="more-body">
+            <div class="grid2">
+              <div class="v-only"><label class="lbl" for="o-res">Size</label>
+                <select id="o-res"><option value="0">Original</option><option value="1080" selected>Up to 1080p</option><option value="720">Up to 720p</option></select></div>
+              <div class="v-only"><label class="lbl" for="o-fps">Frame rate</label>
+                <select id="o-fps"><option value="30" selected>30 fps</option><option value="60">60 fps (smooth)</option></select></div>
+            </div>
+            <div><label class="lbl" for="o-q">Quality</label>
+              <select id="o-q"><option value="high" selected>High</option><option value="medium">Standard (smaller files)</option></select></div>
+            <label class="src-row plain"><span class="src-text">3-second countdown</span><input type="checkbox" class="tog" id="o-count" checked></label>
           </div>
-          <div class="ctl"><label class="lbl" for="o-q">Quality</label>
-            <select id="o-q"><option value="high" selected>High</option><option value="medium">Standard (smaller files)</option></select></div>
-          <label class="switch"><input type="checkbox" id="o-count" checked><span>3-second countdown</span></label>
         </details>
 
         <div class="actions">
           <button type="button" class="rec" id="btn-rec"><span class="rec-dot" aria-hidden="true"></span><span id="rec-label">Start recording</span></button>
           <div class="live-actions" id="live-actions" hidden>
-            <button type="button" id="btn-pause">Pause</button>
+            <button type="button" class="pause" id="btn-pause">Pause</button>
             <button type="button" class="stop" id="btn-stop"><span class="sq" aria-hidden="true"></span>Stop</button>
           </div>
         </div>
-        <p class="fine" id="fine">Recorded and saved on this device only. Nothing is uploaded.</p>
       </div>
     </div>
 
     <section class="result" id="result" hidden aria-label="Your recording">
-      <div class="r-head"><h2>Your recording</h2><span class="r-meta" id="r-meta"></span></div>
+      <div class="r-head"><h2><span class="ok-dot" aria-hidden="true"><svg><use href="#i-check"/></svg></span>Recording ready</h2><span class="r-meta" id="r-meta"></span></div>
       <div class="r-media" id="r-media"></div>
-      <div class="r-trim">
-        <div><label class="lbl" for="t-start">Keep from</label><div class="t-row"><input type="text" id="t-start" placeholder="0:00" autocomplete="off"><button type="button" class="ghost" id="t-start-now" title="Use the player's current position">◷ here</button></div></div>
-        <div><label class="lbl" for="t-end">Keep until</label><div class="t-row"><input type="text" id="t-end" placeholder="the end" autocomplete="off"><button type="button" class="ghost" id="t-end-now" title="Use the player's current position">◷ here</button></div></div>
+      <div class="r-bottom">
+        <div class="r-trim">
+          <span class="r-trim-label"><svg><use href="#i-cut"/></svg>Trim</span>
+          <div class="t-field"><label class="lbl" for="t-start">From</label><div class="t-row"><input type="text" id="t-start" placeholder="0:00" autocomplete="off"><button type="button" class="ghost" id="t-start-now" title="Use the player's current position">Set</button></div></div>
+          <div class="t-field"><label class="lbl" for="t-end">Until</label><div class="t-row"><input type="text" id="t-end" placeholder="end" autocomplete="off"><button type="button" class="ghost" id="t-end-now" title="Use the player's current position">Set</button></div></div>
+        </div>
+        <div class="r-actions">
+          <button type="button" class="ghost danger" id="btn-delete">Delete</button>
+          <button type="button" id="btn-again">Record again</button>
+          <button type="button" class="primary" id="btn-save"><svg><use href="#i-down"/></svg>Download</button>
+        </div>
       </div>
-      <div class="r-actions">
-        <button type="button" class="primary" id="btn-save">↓ Download</button>
-        <button type="button" id="btn-again">Record again</button>
-        <button type="button" class="ghost danger" id="btn-delete">Delete</button>
-        <span class="r-status" id="r-status" aria-live="polite"></span>
-      </div>
+      <p class="r-status" id="r-status" aria-live="polite"></p>
     </section>
 
     <section class="library" id="library" hidden aria-label="Recordings saved in this browser">
-      <div class="lib-head"><h2>Saved in this browser</h2><span class="lib-note" id="lib-note"></span></div>
+      <div class="lib-head"><h2><svg><use href="#i-disk"/></svg>Saved in this browser</h2><span class="lib-note" id="lib-note"></span></div>
       <ol id="lib-list"></ol>
     </section>
   </section>
 
-  <div class="content">
-{{content}}
-  </div>
+  <section class="features" id="privacy" aria-label="Why focrec">
+    <div class="feat"><span class="f-ico"><svg><use href="#i-shield"/></svg></span><h3>Nothing is uploaded</h3><p>Your browser records and encodes the video itself. The page is locked so it cannot contact any other website.</p></div>
+    <div class="feat"><span class="f-ico"><svg><use href="#i-infinity"/></svg></span><h3>No time limit</h3><p>Video is written to your disk as you record, so long sessions don't fill memory. Record for as long as you need.</p></div>
+    <div class="feat"><span class="f-ico"><svg><use href="#i-nomark"/></svg></span><h3>No watermark</h3><p>No logo on your video, no account, no paid plan. Download a clean MP4 the moment you stop.</p></div>
+  </section>
 
-  <footer>
-    <span>focrec · free screen, camera and voice recorder that runs in your browser</span>
+  <article class="content">
+{{content}}
+  </article>
+</main>
+<footer>
+  <div class="wrap foot-in">
+    <a class="brand small" href="/"><span class="logo" aria-hidden="true"><i></i></span>focrec</a>
+    <span>Free screen, camera and voice recorder that runs in your browser.</span>
     <span>No accounts · no tracking · no uploads · <a href="/licenses/">Licences</a></span>
-  </footer>
-</div>
+  </div>
+</footer>
 <script src="/app.js"></script>
 </body>
 </html>

@@ -78,8 +78,8 @@ function setMode(m) {
 function notice(t) { $('notice').textContent = t; $('notice').hidden = !t; }
 function summarize() {
   const s = settings();
-  $('sum-more').textContent = s.mode === 'voice' ? (s.q === 'high' ? 'High quality' : 'Standard') :
-    [s.maxH ? 'up to ' + s.maxH + 'p' : 'original size', s.fps + ' fps', s.q === 'high' ? 'high quality' : 'standard'].join(' · ');
+  $('sum-more').textContent = s.mode === 'voice' ? (s.q === 'high' ? 'High' : 'Standard') :
+    [s.maxH ? s.maxH + 'p' : 'Original', s.fps + ' fps', s.q === 'high' ? 'High' : 'Standard'].join(' · ');
 }
 
 // ---------- devices and previews ----------
@@ -217,8 +217,8 @@ async function renderLibrary() {
     const li = document.createElement('li');
     const nm = document.createElement('span'); nm.className = 'l-name'; nm.textContent = r.name;
     const meta = document.createElement('span'); meta.className = 'l-meta'; meta.textContent = fmtSize(r.file.size) + ' · ' + new Date(r.file.lastModified).toLocaleString();
-    const open = document.createElement('button'); open.type = 'button'; open.textContent = 'Open'; open.onclick = () => showResult(r.name, r.file);
-    const dl = document.createElement('button'); dl.type = 'button'; dl.textContent = '↓'; dl.title = 'Download'; dl.onclick = () => download(r.file, r.name);
+    const open = document.createElement('button'); open.type = 'button'; open.className = 'ghost'; open.textContent = 'Open'; open.onclick = () => showResult(r.name, r.file);
+    const dl = document.createElement('button'); dl.type = 'button'; dl.className = 'ghost'; dl.textContent = 'Download'; dl.onclick = () => download(r.file, r.name);
     const del = document.createElement('button'); del.type = 'button'; del.className = 'ghost danger'; del.textContent = 'Delete';
     del.onclick = async () => { await (await recDir()).removeEntry(r.name).catch(() => {}); renderLibrary(); };
     li.append(nm, meta, open, dl, del); list.appendChild(li);
@@ -515,7 +515,7 @@ function render() {
   $('rec-badge').hidden = !live;
   $('rec-badge').classList.toggle('paused', !!(session && session.pauseAt));
   document.querySelectorAll('.modes button, #controls select, #controls input').forEach((e) => { e.disabled = p !== 'idle'; });
-  $('fine').textContent = p === 'recording' ? (CAN_OPFS ? 'Recording straight to this device’s disk. Nothing is uploaded.' : 'Recording in memory. Nothing is uploaded.') : 'Recorded and saved on this device only. Nothing is uploaded.';
+  $('fine').textContent = p === 'recording' ? (CAN_OPFS ? 'Writing to this device’s disk · nothing uploaded' : 'Recording in memory · nothing uploaded') : 'Saved on this device only';
 }
 
 // ---------- wiring ----------
