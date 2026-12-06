@@ -1,0 +1,13 @@
+// Cloudflare Workers static-assets config. The Worker must be named "focrec" in the dashboard;
+// the name here has to match it or Cloudflare's builds fail.
+{
+  "name": "focrec",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html (with a 404 status) for unknown URLs instead of an empty response.
+    "not_found_handling": "404-page",
+    // /screen-recorder → /screen-recorder/ and serve its index.html.
+    "html_handling": "auto-trailing-slash"
+  }
+}

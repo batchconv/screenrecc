@@ -1,0 +1,11 @@
+# Response headers for Cloudflare (read on deploy).
+# The CSP blocks every connection to other hosts, so recordings can't be uploaded anywhere.
+# Permissions-Policy allows screen, camera and microphone capture on this site only.
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Permissions-Policy: display-capture=(self), camera=(self), microphone=(self), geolocation=(), payment=()
+  Content-Security-Policy: default-src 'none'; script-src 'self'; worker-src 'self' blob:; connect-src 'self' blob:; img-src 'self' blob: data:; media-src 'self' blob:; font-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
