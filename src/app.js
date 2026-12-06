@@ -259,7 +259,11 @@ async function getSources(s) {
     else src.cam = await getCamera(s.camDev);
   }
   if (s.mic || s.mode === 'voice') {
-    try { src.mic = await navigator.mediaDevices.getUserMedia({ audio: micConstraints(s.micDev) }); }
+    // Reuse the level meter's microphone if it is running. Stopping it and asking again straight away
+    // can give back a track that Chrome is still shutting down, which then ends before recording starts.
+    const meterTrack = meter && meter.ownStream && meter.stream.getAudioTracks()[0];
+    if (meterTrack && meterTrack.readyState === 'live') { src.mic = meter.stream; meter.ownStream = false; }
+    else try { src.mic = await navigator.mediaDevices.getUserMedia({ audio: micConstraints(s.micDev) }); }
     catch (e) { if (s.mode === 'voice') throw e; notice('Recording without the microphone: it is blocked or missing.'); }
   }
   return src;
@@ -277,9 +281,8 @@ async function startRecording() {
   if (state.phase !== 'idle') return;
   const s = settings();
   state.phase = 'starting'; render();
-  stopMicMeter();
   let src;
-  try { src = await getSources(s); }
+  try { src = await getSources(s); stopMicMeter(); }
   catch (e) {
     state.phase = 'idle'; render();
     if (e && e.name === 'NotAllowedError') notice(s.mode === 'screen' || s.mode === 'screencam' ? 'Recording cancelled: no screen was chosen, or screen sharing is blocked.' : 'Access was blocked. Allow it with the icon in the address bar.');
@@ -300,7 +303,7 @@ async function startRecording() {
   if (s.mode === 'screen') videoTrack = screenV;
   else if (s.mode === 'cam') videoTrack = camV;
   else if (s.mode === 'screencam') {
-    if (CAN_BUBBLE) { session.comp = makeCompositor(screenV, camV, s); videoTrack = session.comp.track; }
+    if (CAN_BUBBLE && camV && camV.readyState === 'live' && screenV.readyState === 'live') { session.comp = makeCompositor(screenV, camV, s); videoTrack = session.comp.track; }
     else videoTrack = screenV;
   }
   const mix = mixAudio([screenA, micA]); session.audioCtx = mix.ctx;
@@ -315,10 +318,27 @@ async function startRecording() {
   if (s.countdown) { const go = await countdown(3); if (!go) { abort(); return; } }
 
   try {
-    if (CAN_ENCODE_LIVE) await startEncoder(s, videoTrack, mix.track);
-    else startMediaRecorder(s, videoTrack, mix.track);
+    // A track can stop between being granted and recording starting (device unplugged, another app took
+    // the camera, sharing stopped). Name it instead of failing with a low-level error.
+    if (videoTrack && videoTrack.readyState !== 'live') {
+      const what = s.mode === 'cam' || (camV && camV.readyState !== 'live') ? 'camera' : 'screen sharing';
+      throw new Error('the ' + what + ' stopped before recording began. Press record to try again.');
+    }
+    if (mix.ctx && mix.ctx.state === 'suspended') await mix.ctx.resume().catch(() => {});
+    let audioTrack = mix.track;
+    if (audioTrack && audioTrack.readyState !== 'live') {
+      audioTrack = null;
+      if (micA && micA.readyState !== 'live') { // ask for the microphone once more
+        try { const again = await navigator.mediaDevices.getUserMedia({ audio: micConstraints(s.micDev) }); src.mic2 = again; audioTrack = again.getAudioTracks()[0]; meterFor(again); }
+        catch (e) { /* record without it */ }
+      }
+      if (!audioTrack) { if (s.mode === 'voice') throw new Error('the microphone stopped before recording began. Press record to try again.'); notice('Recording without sound: the microphone stopped.'); }
+    }
+    if (CAN_ENCODE_LIVE) await startEncoder(s, videoTrack, audioTrack);
+    else startMediaRecorder(s, videoTrack, audioTrack);
   } catch (e) {
-    console.error(e); notice('Could not start recording: ' + (e && e.message || e)); abort(); return;
+    console.error(e, { video: videoTrack && videoTrack.readyState, screen: screenV && screenV.readyState, cam: camV && camV.readyState, mic: micA && micA.readyState });
+    notice('Could not start recording: ' + (e && e.message || e)); abort(); return;
   }
   state.phase = 'recording'; session.started = performance.now(); session.pausedMs = 0; session.pauseAt = null;
   session.timer = setInterval(tickTimer, 250); tickTimer();
