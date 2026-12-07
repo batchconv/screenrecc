@@ -11,7 +11,7 @@ const HOW_SCREEN = `
 
 const PRIVACY = `
 <h2>Nothing is uploaded</h2>
-<p>focrec has no servers that receive video. Your browser encodes the recording itself and writes it to this device's disk while you record. The page is locked by a security policy (Content-Security-Policy) that forbids it from connecting to any other website, so a recording cannot be sent anywhere, even by mistake. There is no account, no tracking and no analytics.</p>
+<p>screenrecc has no servers that receive video. Your browser encodes the recording itself and writes it to this device's disk while you record. The page is locked by a security policy (Content-Security-Policy) that forbids it from connecting to any other website, so a recording cannot be sent anywhere, even by mistake. There is no account, no tracking and no analytics.</p>
 <p>Recordings stay in your browser's private storage until you download or delete them, so a crash or a closed tab doesn't lose your work. They are listed under <b>Saved in this browser</b>.</p>`;
 
 const FREE = `
@@ -30,7 +30,7 @@ const BROWSERS = `
 <p>Computer sound: Chrome and Edge can share a tab's sound everywhere, and the whole system's sound on Windows and ChromeOS. On a Mac, browsers can only share the sound of a browser tab.</p>`;
 
 const FAQ_COMMON = [
-  ['Is focrec really free?', 'Yes. There is no paid version, no watermark and no time limit. Recording runs on your own computer, so it costs us nothing to offer.'],
+  ['Is screenrecc really free?', 'Yes. Recording, trimming and downloading are free, with no watermark, no time limit and no account. Recording runs on your own computer, so it costs us nothing to offer.'],
   ['Where do my recordings go?', 'Only to your device. They are written to your browser\'s private storage while you record, and you download them from there. Nothing is uploaded; the page is blocked from contacting other websites.'],
   ['How long can I record?', 'As long as you like. Video is written to disk as it is recorded rather than held in memory, so the limit is your free disk space. An hour of 1080p screen recording is usually 1 to 3 GB.'],
   ['Do I need to install anything or sign up?', 'No. It works in your browser as it is, with no extension, no app and no account.'],
@@ -39,8 +39,8 @@ const FAQ_COMMON = [
 module.exports = [
   {
     slug: '', mode: 'screen', preset: {},
-    title: 'focrec: Free Screen Recorder, No Watermark, No Sign-up',
-    ogTitle: 'focrec: free screen recorder',
+    title: 'screenrecc: Free Screen Recorder, No Watermark, No Sign-up',
+    ogTitle: 'screenrecc: free screen recorder',
     description: 'Record your screen, camera or voice free in your browser. No watermark, no time limit, no sign-up, and nothing is uploaded. Saves MP4.',
     h1: 'Free screen recorder. No watermark, no limits, nothing uploaded.',
     lede: 'Record your screen, a window or a tab, with your camera and microphone, right in the browser. Your video is made and saved on your own device.',
@@ -122,7 +122,7 @@ module.exports = [
   <li>Press <b>Stop</b>, listen back, trim it, and download the M4A file.</li>
 </ol>
 <p>M4A (AAC audio) plays on iPhone, Android, Windows and Mac, and in WhatsApp, Telegram and most editors. Echo cancellation and noise suppression are on, which suits speech.</p>` + FREE + PRIVACY,
-    faq: [['Can I get an MP3?', 'focrec saves M4A, which is smaller than MP3 at the same quality and plays almost everywhere. If you really need MP3, a free browser converter like batchconv.com turns it into one without uploading it.'], ...FAQ_COMMON],
+    faq: [['Can I get an MP3?', 'screenrecc saves M4A, which is smaller than MP3 at the same quality and plays almost everywhere. If you really need MP3, a free browser converter like batchconv.com turns it into one without uploading it.'], ...FAQ_COMMON],
   },
   {
     slug: 'record-browser-tab', mode: 'screen', preset: { 'o-system': true, 'o-mic': false },
@@ -148,11 +148,11 @@ module.exports = [
     title: 'Screen Recorder with No Watermark and No Time Limit',
     description: 'A free screen recorder with no watermark, no time limit and no sign-up. Runs in your browser and saves an MP4 on your device. Nothing is uploaded.',
     h1: 'Screen recorder with no watermark and no time limit',
-    lede: 'Most free recorders stamp their logo on your video or stop you at 5 or 10 minutes. focrec does neither, and you don\'t need an account to download.',
+    lede: 'Most free recorders stamp their logo on your video or stop you at 5 or 10 minutes. screenrecc does neither, and you don\'t need an account to download.',
     short: 'No watermark', blurb: 'No logo, no time cap',
     content: `
 <h2>Why there's no catch</h2>
-<p>Online recorders usually upload your video to their servers to process it, which costs them money, so they limit the free version. focrec doesn't upload anything: your browser records and encodes the video on your own computer. With no server costs per recording, there is no reason to add a watermark or a timer.</p>` + HOW_SCREEN + PRIVACY + BROWSERS,
+<p>Online recorders usually upload your video to their servers to process it, which costs them money, so they limit the free version. screenrecc doesn't upload anything: your browser records and encodes the video on your own computer. With no server costs per recording, there is no reason to add a watermark or a timer.</p>` + HOW_SCREEN + PRIVACY + BROWSERS,
     faq: FAQ_COMMON,
   },
 ];

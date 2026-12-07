@@ -1,5 +1,5 @@
 'use strict';
-// focrec: screen, camera and voice recorder that runs entirely in the browser.
+// screenrecc: screen, camera and voice recorder that runs entirely in the browser.
 // Video is encoded by the browser's own encoder (WebCodecs, driven by Mediabunny) into MP4 and
 // written straight to the browser's private disk storage (OPFS), so long recordings don't fill memory.
 // The page's Content-Security-Policy blocks every connection to other hosts: nothing is uploaded.
@@ -446,7 +446,7 @@ async function startRecording() {
 async function startEncoder(s, videoTrack, audioTrack) {
   const m = await mb();
   const f = await chooseFormat(!videoTrack);
-  const name = 'focrec-' + stamp() + '.' + f.ext;
+  const name = 'screenrecc-' + stamp() + '.' + f.ext;
   let target, handle = null, writable = null;
   if (CAN_OPFS) {
     handle = await (await recDir()).getFileHandle(name, { create: true });
@@ -485,7 +485,7 @@ function startMediaRecorder(s, videoTrack, audioTrack) { // Firefox
   const rec = new MediaRecorder(new MediaStream(tracks), { mimeType, videoBitsPerSecond: s.q === 'high' ? 6e6 : 2.5e6, audioBitsPerSecond: 128e3 });
   const chunks = []; rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
   rec.start(1000);
-  Object.assign(session, { rec, chunks, name: 'focrec-' + stamp() + (videoTrack ? '.webm' : (mimeType.includes('ogg') ? '.ogg' : '.webm')), mimeType });
+  Object.assign(session, { rec, chunks, name: 'screenrecc-' + stamp() + (videoTrack ? '.webm' : (mimeType.includes('ogg') ? '.ogg' : '.webm')), mimeType });
 }
 function countdown(n) {
   return new Promise((resolve) => {
@@ -505,7 +505,7 @@ function elapsed() { if (!session || !session.started) return 0; const now = ses
 function tickTimer() {
   const t = fmtClock(elapsed());
   $('rec-time').textContent = t;
-  document.title = (session && session.pauseAt ? '❚❚ ' : '● ') + t + ' · focrec';
+  document.title = (session && session.pauseAt ? '❚❚ ' : '● ') + t + ' · screenrecc';
 }
 function togglePause() {
   if (state.phase !== 'recording') return;

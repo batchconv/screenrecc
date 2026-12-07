@@ -2,7 +2,7 @@
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://focrec.com'; // change here if the domain is different
+const SITE = 'https://screenrecc.com'; // change here if the domain is different
 const ROOT = __dirname, SRC = path.join(ROOT, 'src'), DIST = path.join(ROOT, 'dist');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -29,7 +29,7 @@ const plainPage = ({ title, description, canonical, body, noindex }) => `<!docty
 <meta name="description" content="${esc(description)}">
 ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="focrec">
+<meta property="og:site_name" content="screenrecc">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${canonical}">
@@ -40,13 +40,13 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-<header class="top"><div class="wrap top-in"><a class="brand" href="/" aria-label="focrec home"><span class="logo" aria-hidden="true"><i></i></span>focrec</a><nav><a href="/#tools">Recorders</a></nav></div></header>
+<header class="top"><div class="wrap top-in"><a class="brand" href="/" aria-label="screenrecc home"><span class="logo" aria-hidden="true"><i></i></span>screenrecc</a><nav><a href="/#tools">Recorders</a></nav></div></header>
 <main class="wrap">
   <div class="content" style="margin-top:56px">
 ${body}
   </div>
 </main>
-<footer><div class="wrap foot-in"><span>focrec · free screen, camera and voice recorder that runs in your browser</span><span><a href="/licenses/">Licences</a></span></div></footer>
+<footer><div class="wrap foot-in"><span>screenrecc · free screen, camera and voice recorder that runs in your browser</span><span><a href="/licenses/">Licences</a></span></div></footer>
 </body>
 </html>
 `;
@@ -69,7 +69,7 @@ module.exports = function build() {
       `  <li><a href="/${q.slug ? q.slug + '/' : ''}"${q === p ? ' aria-current="page"' : ''}><b>${esc(q.short)}</b><span>${esc(q.blurb)}</span></a></li>`).join('\n') + '\n</ul>';
     const faqHtml = p.faq && p.faq.length ? '\n<h2 id="faq">Questions</h2>\n' + p.faq.map(([q, a]) => `<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('\n') : '';
     const jsonld = [
-      { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'focrec', url: url(p), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: p.description },
+      { '@context': 'https://schema.org', '@type': 'WebApplication', name: 'screenrecc', url: url(p), applicationCategory: 'MultimediaApplication', operatingSystem: 'Any (web browser)', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, description: p.description },
       ...(p.faq && p.faq.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: strip(q), acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) }] : []),
     ];
     const vars = {
@@ -84,17 +84,17 @@ module.exports = function build() {
   // licences
   const lic = (f) => esc(fs.readFileSync(path.join(ROOT, 'licenses', f), 'utf8'));
   write('licenses/index.html', plainPage({
-    title: 'Licences · focrec', description: 'Open-source software used by focrec, the free in-browser screen recorder, and the licences it is used under.',
+    title: 'Licences · screenrecc', description: 'Open-source software used by screenrecc, the free in-browser screen recorder, and the licences it is used under.',
     canonical: SITE + '/licenses/',
     body: `<h1>Licences</h1>
-<p>focrec's own code is under the MIT licence. It is built on these open-source projects, used unmodified:</p>
+<p>screenrecc's own code is under the MIT licence. It is built on these open-source projects, used unmodified:</p>
 <h2>Mediabunny</h2><p>Encodes and writes the MP4, WebM and M4A files. © Vanilagy, Mozilla Public License 2.0. Source: github.com/Vanilagy/mediabunny</p>
 <pre style="white-space:pre-wrap;font-size:13px;color:var(--dim)">${lic('MPL-2.0-mediabunny.txt')}</pre>
 <h2>Space Grotesk</h2><p>The typeface. © The Space Grotesk Project Authors, SIL Open Font License 1.1.</p>
 <pre style="white-space:pre-wrap;font-size:13px;color:var(--dim)">${lic('OFL-1.1-space-grotesk.txt')}</pre>`,
   }));
   write('404.html', plainPage({
-    title: 'Page not found · focrec', description: 'This page does not exist.', noindex: true,
+    title: 'Page not found · screenrecc', description: 'This page does not exist.', noindex: true,
     body: '<h1>Page not found</h1><p>That page doesn\'t exist. <a href="/">Go to the screen recorder</a>.</p>',
   }));
 

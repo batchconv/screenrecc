@@ -1,7 +1,7 @@
-// Cloudflare Workers static-assets config. The Worker must be named "focrec" in the dashboard;
+// Cloudflare Workers static-assets config. The Worker must be named "screenrecc" in the dashboard;
 // the name here has to match it or Cloudflare's builds fail.
 {
-  "name": "focrec",
+  "name": "screenrecc",
   "compatibility_date": "2025-09-01",
   "assets": {
     "directory": "./dist",

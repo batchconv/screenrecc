@@ -1,4 +1,4 @@
-# focrec
+# screenrecc
 
 Free screen, camera and voice recorder that runs entirely in the browser.
 No watermark, no time limit, no account, and nothing is uploaded.

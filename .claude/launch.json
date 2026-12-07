@@ -1,6 +1,6 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "focrec", "runtimeExecutable": "node", "runtimeArgs": ["serve.js"], "port": 5174 }
+    { "name": "screenrecc", "runtimeExecutable": "node", "runtimeArgs": ["serve.js"], "port": 5174 }
   ]
 }
